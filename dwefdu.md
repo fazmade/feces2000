@@ -1,1 +1,57 @@
-SORRY NOTHING
+feces 2000!!
+
+# registers
+## register A (accumulator) (in/out)
+general regitsaer for opertatorins.
+## register S (supplemental) (in/out)
+general register for values that you do to reg A.
+## register H (helper) (in/out)
+general register for more technical shit
+
+## ALU result (out)
+gets its value set to the output of the current ALU operation
+## value bit
+gets set/reset depending on if any bit in the alu result isn't 1 (or them together)
+## carry bit
+works like da nes one
+
+## memory cell (in/out)
+not actually a register but a passthrough for memory operations (using takes 1 cycles)
+## memory page (6bit in)
+## memory pos (in)
+changes which memory locaiton gets got from
+## stored page (6bit in/out)
+a stored value for some operations that access memory
+## pointer page (6bit in)
+## pointer pos (in)
+current location of the program pointer
+
+# ALU
+alu has 4 operations that use the values from register A and the bus: add, and, or, xor 
+it also has a 5th operation that only uses reg A: rotate right 
+the input from register A can be toggled (off works like value 0) and the bus value can be inverted (for subtracting) 
+subtraction: invert bus and do add 
+rotate left A: send A to bus and do add (A+A = A*2 and it also adds carrys) 
+shift A: roatte but reset carry first 
+not register: disable A and invert bus, send register to bus and do or so you get the inverse and then send that back through the bus into the register 
+
+# instructions
+## ALU ops
+add/and/or/xor/sub (constant/reg S) (out A/no): does an ALU operation using either a constant parameter after the instruction or the value in reg S. there are also instructions that do the same thing except it doesn't change the value in reg A, but does affect the bits, which you can use for comparisons. 
+rot/shift l/r A: rotates or shifts the value in A. rot uses the carry as a 9th bit (like nes) and shifting always resets the carry. 
+not (reg A/reg S/reg H): inverts the value in the registers. 
+inc/dec (reg A/reg S/reg H/stored page): increments or decrements the values in the registers. not sure how dec would be implemented yet tho 
+check (reg A/reg S/reg H): disables the A in and does an or on the bus which updates the value bit 
+set/reset carry: 
+## changing values or somehtign
+(reg A/reg S/reg H) into (reg A/reg S/reg H/stored page): just changes the values in the registers. 
+constant: just uses the parameter after it 
+absolute: 2 parameters denoting the page and location 
+paged location: uses the stoared page as the page location and the parameter as the location in the page 
+page H: uses the stored page and the value in reg H as the location in the page 
+load (constant/absolute/paged location/page H) into (reg A/reg S/reg H/stored page): gets a value from memory (except when u use constant) 
+save (reg A/reg S/reg H) to (absolute/paged location/page H): sets a value in memory 
+## program control
+branch if (not) (carry/value): branchez 
+wait for next scanline: waits until the next scanline starts (hblank or vblank if inbetween frames)
+goto (absolute/constant H/S H): gets program pointer to an absolute location, a constant (parameter) page with H location in page, or the page of value in reg S and location in value reg H
