@@ -35,4 +35,4 @@ whenn't flag [ ||only gets added if flag disabled
 stuff here
 ]
 
-insertfile asstat.assm ||replaces line with the contents in file (path starts at)
+insertfile asstat.assm ||replaces line with the contents in file
