@@ -1,0 +1,35 @@
+||comment!
+
+aaa thing thing ||instruction
+
+marker: ||location of next byte (doesn't use byte)
+
+<markername ||marker page
+>markername ||marker location
+
+$0101_1101
+$01000001 ||one byte
+
+$$1010_1010_1010_1010 ||two bytes
+
+#102 #128 #120 #145 #8 ||one byte numbers
+
+##3052 ||two byte number
+
+pad 1000 ||add 1000 bytes of NOTHING
+padnext ||add enough bytes to go to the next page
+paduntil 21 ||add enough bytes to go to that page
+
+macro keyword [ ||replaces all occurences of the keyword with this stuff
+stuff here
+]
+
+enable flag
+disable flag
+
+when flag [ ||only gets added if flag enabled
+stuff here
+]
+whenn't flag [ ||only gets added if flag disabled
+stuff here
+]
