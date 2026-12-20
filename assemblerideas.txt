@@ -16,6 +16,11 @@ $$1010_1010_1010_1010 ||two bytes
 
 ##3052 ||two byte number
 
+&0123 ||byte but defined per 2 bits
+%ff ||nibbles....
+&&01230123
+%%ffff ||guess what bitch
+
 pad 1000 ||add 1000 bytes of NOTHING
 padnext ||add enough bytes to go to the next page
 paduntil 21 ||add enough bytes to go to that page
