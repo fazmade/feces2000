@@ -1,0 +1,146 @@
+||instruction definitions (opcodes (and better names) later):
+||base alu instructions
+alias adds &0000_0000
+alias addc &0000_0000
+alias ands &0000_0000
+alias andc &0000_0000
+alias ors &0000_0000
+alias orc &0000_0000
+alias xors &0000_0000
+alias xorc &0000_0000
+alias subs &0000_0000
+alias subc &0000_0000
+
+||test instructions
+alias tadds &0000_0000
+alias taddc &0000_0000
+alias tands &0000_0000
+alias tandc &0000_0000
+alias tors &0000_0000
+alias torc &0000_0000
+alias txors &0000_0000
+alias txorc &0000_0000
+alias tsubs &0000_0000
+alias tsubc &0000_0000
+
+||rotshift
+alias rotl &0000_0000
+alias rotr &0000_0000
+alias shfl &0000_0000
+alias shfr &0000_0000
+
+||inc dec
+alias inca &0000_0000
+alias deca &0000_0000
+alias incs &0000_0000
+alias decs &0000_0000
+alias inch &0000_0000
+alias dech &0000_0000
+alias incsp &0000_0000
+alias decsp &0000_0000
+
+||bitties
+alias stcar &0000_0000
+alias rstcar &0000_0000
+alias testa &0000_0000
+alias tests &0000_0000
+alias testh &0000_0000
+
+||values
+alias a>s &0000_0000
+alias a>h &0000_0000
+alias a>sp &0000_0000
+alias s>a &0000_0000
+alias s>h &0000_0000
+alias s>sp &0000_0000
+alias h>a &0000_0000
+alias h>h &0000_0000
+alias h>sp &0000_0000
+
+||load
+alias ldac &0000_0000
+alias ldaa &0000_0000
+alias ldapl &0000_0000
+alias ldaph &0000_0000
+alias ldsc &0000_0000
+alias ldsa &0000_0000
+alias ldspl &0000_0000
+alias ldsph &0000_0000
+alias ldhc &0000_0000
+alias ldha &0000_0000
+alias ldhpl &0000_0000
+alias ldhph &0000_0000
+alias ldspc &0000_0000
+alias ldspa &0000_0000
+alias ldsppl &0000_0000
+alias ldspph &0000_0000
+
+||save
+alias svaa &0000_0000
+alias svapl &0000_0000
+alias svaph &0000_0000
+alias svsa &0000_0000
+alias svspl &0000_0000
+alias svsph &0000_0000
+alias svha &0000_0000
+alias svhpl &0000_0000
+alias svhph &0000_0000
+
+||program control
+alias brc &0000_0000
+alias bnc &0000_0000
+alias brv &0000_0000
+alias bnv &0000_0000
+alias wfns &0000_0000
+alias goa &0000_0000
+alias goch &0000_0000
+alias gosh &0000_0000
+
+||special
+alias debg &1111_1111
+
+||memory locations
+alias ram #0
+alias sys #1
+alias rom #2
+
+||locations on system page (for some of these you need offsets)
+alias renderflags #0
+alias boarddata #0
+alias boardcol #1
+
+alias boardcol00 boardcol
+macro boardcol01 [ @+1 boardcol ]
+macro boardcol10 [ @+2 boardcol ]
+macro boardcol11 [ @+3 boardcol ]
+
+alias spr #4
+alias spr1x spr
+macro spr1col0 [ @+1 spr ]
+macro spr1col1 [ @+1 spr ]
+macro spr1data [ @+1 spr ]
+macro spr2x [ @+1 spr ]
+macro spr2col0 [ @+1 spr ]
+macro spr2col1 [ @+1 spr ]
+macro spr2data [ @+1 spr ]
+macro spr3x [ @+1 spr ]
+macro spr3col0 [ @+1 spr ]
+macro spr3col1 [ @+1 spr ]
+macro spr3data [ @+1 spr ]
+
+macro blck [ @+1 spr ]
+alias blck1x blck
+macro blck1col [ @+1 blck ]
+macro blck1width [ @+1 blck ]
+macro blck2x [ @+1 blck ]
+macro blck2col [ @+1 blck ]
+macro blck2width [ @+1 blck ]
+macro blck3x [ @+1 blck ]
+macro blck3col [ @+1 blck ]
+macro blck3width [ @+1 blck ]
+
+alias controllers #372876
+alias controller1 controllers
+macro controller2 [ @+1 controllers ]
+macro controller3 [ @+1 controllers ]
+macro controller4 [ @+1 controllers ]

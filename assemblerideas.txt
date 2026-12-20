@@ -13,7 +13,7 @@ $01000001 ||one byte
 #<3052 #>3052
 ##5555 ||two byte number
 
-@+2>blahblah ||the @+2 adds two to the byte (useful for locations)
+@+2 >blahblah ||the @+2 adds two to the byte (useful for locations)
 
 pad 1000 ||add 1000 bytes of NOTHING
 padnext ||add enough bytes to go to the next page
