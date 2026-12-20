@@ -1,7 +1,5 @@
 ||comment!
 
-aaa thing thing ||instruction
-
 marker: ||location of next byte (doesn't use byte)
 
 <markername ||marker page
@@ -10,24 +8,22 @@ marker: ||location of next byte (doesn't use byte)
 $0101_1101
 $01000001 ||one byte
 
-$$1010_1010_1010_1010 ||two bytes
-
 #102 #128 #120 #145 #8 ||one byte numbers
 
-##3052 ||two byte number
+#<3052 #>3052
+##5555 ||two byte number
 
-&0123 ||byte but defined per 2 bits
-%ff ||nibbles....
-&&01230123
-%%ffff ||guess what bitch
+@+2>blahblah ||the @+2 adds two to the byte (useful for locations)
 
 pad 1000 ||add 1000 bytes of NOTHING
 padnext ||add enough bytes to go to the next page
 paduntil 21 ||add enough bytes to go to that page
+skipto 21 ||doesn't add any bytes but changes the location in the compiler
 
 macro keyword [ ||replaces all occurences of the keyword with this stuff
 stuff here
 ]
+alias keyword value ||just a macro but it's only one token long
 
 enable flag
 disable flag
@@ -38,3 +34,5 @@ stuff here
 whenn't flag [ ||only gets added if flag disabled
 stuff here
 ]
+
+insertfile asstat.assm ||replaces line with the contents in file (path starts at)
