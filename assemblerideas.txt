@@ -24,6 +24,7 @@ macro keyword [ ||replaces all occurences of the keyword with this stuff
 stuff here
 ]
 alias keyword value ||just a macro but it's only one token long
+remove keyword ||guess what
 
 enable flag
 disable flag
