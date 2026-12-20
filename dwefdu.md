@@ -1,4 +1,4 @@
-feces 2000!!
+BIG ENDIAN
 
 # registers
 ## register A (accumulator) (in/out)
@@ -99,4 +99,17 @@ the ppu can only render one sprite/block at a time. when the horizontal position
 
 # audio
 there are 2 wave channels and a noise channel. the wave channels can have their pitch and amplitude changed, and the noise only the amplitude.  
-the wave could maybe be a sawtooth instead of a normal square wave? that'd give it a more unique sound methinks.
+the wave could maybe be a sawtooth instead of a normal square wave? that'd give it a more unique sound methinks.  
+how does the audio get work?? how edit audio?? IDK HELP
+
+# software console
+there is a difference between a feces 2000 SOFTWARE CONSOLE and an EMULATOR...  
+for a program to be a software console it must adhere to certain guidelines.  
+* roms must be loaded off an external portable storage unit (like a usb drive)  
+* the program must run every part of the instruction discretely (for example add cannot just do rega += regs it must do all the bus stuff and so)
+* the program must have console variation  
+emulators are just feces 2000 runners that don't adhere to these (which is not automatically a bad thing eg they could be more optimized)
+## console variation
+each software console has a unique number (could be obtained by hashing the pc username) that is used as a seed for various randomizations.  
+* hue and shade have minor variation  
+* resting ram values
