@@ -78,11 +78,25 @@ wait for next scanline: waits until the next scanline starts (hblank or vblank i
 goto (absolute/constant H/S H): gets program pointer to an absolute location, a constant (parameter) page with H location in page, or the page of value in reg S and location in value reg H
 
 # memry
-there is a special page for like system stuff like the graphics and controllsers and stuff
+there is a special page for like system stuff like the graphics and audio and controllers and stuff
 
 # controller
-the controller is like a pong paddle with a thing you can rotate!! it also has an action button at the top right and a menu button at the top left. in memory there is one byte per controller. the first 2 bits are menu and action and the last 6 bits are its rotation. 0 rotation is facing downwards and it increases going clockwise so 32 would be facing upwards. there are 4 bytes for 4 controllers but only 2 bytes are used bc it only supports 2 controllers so there are 2 unused ones. the controller can map to the mouse with the mouse buttons and scroll wheel.
+the controller is like a pong paddle with a thing you can rotate!! it also has an action button at the top right and a menu button at the top left.  
+in memory there is one byte per controller. the first 2 bits are menu and action and the last 6 bits are its rotation. 0 rotation is facing downwards and it increases going clockwise so 32 would be facing upwards.  
+there are 4 bytes for 4 controllers but only 2 bytes are used bc it only supports 2 controllers so there are 2 unused ones. the controller can map to the mouse with the mouse buttons and scroll wheel.
 
 # graphics
+the screen is 128x192 pixels, stretched to 256x192 for them wide pixels
 ## colors
 colors are defined using a single byte with one nibble for the shade and one nibble for the hue. there are 15 colors of hsv hue and one gray. for the shade it goes from light to dark with the shades in the middle having more color.
+## the board
+the board consists of 8 bytes of 2 bits per color and 4 bytes of color choice, giving 32 pixels with 4 color options. these get stretched across to fit the width of the screen.
+## sprite and block data
+3 sprites consist of 1 byte for the x position, 2 bytes for the color options and 2 bytes for 8 pixels of 3 color options. 00 shows the background, 10 is the 1st color and 11 is the 2nd color. 01 is unused  
+3 blocks consist of 1 byte for the x position, 1 byte for the color and 1 byte for the width.  
+## rendering
+the ppu can only render one sprite/block at a time. when the horizontal position of a sprite/block gets reached, it will replace the render data and start rendering the new thing. this causes overlapping sprites to get cut off.
+
+# audio
+there are 2 wave channels and a noise channel. the wave channels can have their pitch and amplitude changed, and the noise only the amplitude.  
+the wave could maybe be a sawtooth instead of a normal square wave? that'd give it a more unique sound methinks.
