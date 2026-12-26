@@ -1,100 +1,101 @@
 ||instruction definitions (opcodes (and better names) later):
 ||base alu instructions
-alias adds &0000_0000
-alias addc &0000_0000
-alias ands &0000_0000
-alias andc &0000_0000
-alias ors &0000_0000
-alias orc &0000_0000
-alias xors &0000_0000
-alias xorc &0000_0000
-alias subs &0000_0000
-alias subc &0000_0000
+||00XX_XXXX
+alias add_s &0000_0000 ||reset carry, then do add with carry
+alias add_c &0000_0001
+alias adc_s &0000_0010
+alias adc_c &0000_0011
+alias sub_s &0000_0100 ||set carry, then do subtract with carry
+alias sub_c &0000_0101
+alias sbc_s &0000_0110
+alias sbc_c &0000_0111
+alias and_s &0000_1000
+alias and_c &0000_1001
+alias or_s  &0000_1010
+alias or_c  &0000_1011
+alias xor_s &0000_1100
+alias xor_c &0000_1101
 
-||test instructions
-alias tadds &0000_0000
-alias taddc &0000_0000
-alias tands &0000_0000
-alias tandc &0000_0000
-alias tors &0000_0000
-alias torc &0000_0000
-alias txors &0000_0000
-alias txorc &0000_0000
-alias tsubs &0000_0000
-alias tsubc &0000_0000
+alias not_a &0000_1110
+alias not_s &0000_1111
+alias not_h &0001_0000
 
-||rotshift
-alias rotl &0000_0000
-alias rotr &0000_0000
-alias shfl &0000_0000
-alias shfr &0000_0000
+alias inc_a  &0001_0001
+alias inc_s  &0001_0010
+alias inc_h  &0001_0011
+alias inc_sp &0001_0100
+alias dec_a  &0001_0101
+alias dec_s  &0001_0110
+alias dec_h  &0001_0111
+alias dec_sp &0001_1000
 
-||inc dec
-alias inca &0000_0000
-alias deca &0000_0000
-alias incs &0000_0000
-alias decs &0000_0000
-alias inch &0000_0000
-alias dech &0000_0000
-alias incsp &0000_0000
-alias decsp &0000_0000
+alias shfl &0001_1001 ||works on register A
+alias rotl &0001_1010
+alias shfr &0001_1011
+alias rotr &0001_1100
 
-||bitties
-alias stcar &0000_0000
-alias rstcar &0000_0000
-alias testa &0000_0000
-alias tests &0000_0000
-alias testh &0000_0000
+||test instructions; affects only flags
+alias tsub_s &0001_1101 ||useful for less-than,greater-than,equals
+alias tsub_c &0001_1110
+alias tand_s &0001_1111
+alias tand_c &0010_0000
+alias tor_s  &0010_0001
+alias tor_c  &0010_0010
+alias test_a &0010_0011 ||just sends the value through the or operation with the second value being all 0
+alias test_s &0010_0100
+alias test_h &0010_0101
 
-||values
-alias a>s &0000_0000
-alias a>h &0000_0000
-alias a>sp &0000_0000
-alias s>a &0000_0000
-alias s>h &0000_0000
-alias s>sp &0000_0000
-alias h>a &0000_0000
-alias h>h &0000_0000
-alias h>sp &0000_0000
+alias bcd_a &0010_0110
+alias bcd_s &0010_0111
+alias bcd_h &0010_1000
 
-||load
-alias ldac &0000_0000
-alias ldaa &0000_0000
-alias ldapl &0000_0000
-alias ldaph &0000_0000
-alias ldsc &0000_0000
-alias ldsa &0000_0000
-alias ldspl &0000_0000
-alias ldsph &0000_0000
-alias ldhc &0000_0000
-alias ldha &0000_0000
-alias ldhpl &0000_0000
-alias ldhph &0000_0000
-alias ldspc &0000_0000
-alias ldspa &0000_0000
-alias ldsppl &0000_0000
-alias ldspph &0000_0000
+||data transfar instructions
+|| 01XX_XXXX
+alias a>s  &0100_0000
+alias a>h  &0100_0001
+alias a>sp &0100_0010
+alias s>a  &0100_0011
+alias s>h  &0100_0100
+alias s>sp &0100_0101
+alias h>a  &0100_0110
+alias h>h  &0100_0111
+alias h>sp &0100_1000
 
-||save
-alias svaa &0000_0000
-alias svapl &0000_0000
-alias svaph &0000_0000
-alias svsa &0000_0000
-alias svspl &0000_0000
-alias svsph &0000_0000
-alias svha &0000_0000
-alias svhpl &0000_0000
-alias svhph &0000_0000
+alias sta_ab &0100_1001 ||absolute
+alias sta_pl &0100_1010 ||page location
+alias sta_ph &0100_1011 ||page H
+alias sts_ab &0100_1100
+alias sts_pl &0100_1101
+alias sts_ph &0100_1110
+alias sth_ab &0100_1111
+alias sth_pl &0101_0000
+alias sth_ph &0101_0001
+
+alias lda_c  &0101_0010 ||constant
+alias lda_ab &0101_0011
+alias lda_pl &0101_0100
+alias lda_ph &0101_0101
+alias lds_c  &0101_0110
+alias lds_ab &0101_0111
+alias lds_pl &0101_1000
+alias lds_ph &0101_1001
+alias ldh_c  &0101_1010
+alias ldh_ab &0101_1011
+alias ldh_pl &0101_1100
+alias ldh_ph &0101_1101
 
 ||program control
-alias brc &0000_0000
-alias bnc &0000_0000
-alias brv &0000_0000
-alias bnv &0000_0000
-alias wfns &0000_0000
-alias goa &0000_0000
-alias goch &0000_0000
-alias gosh &0000_0000
+||10XX_XXXX
+alias brc &1000_0000 ||branch on carry
+alias bnc &1000_0001 ||branch on not carry
+alias brv &1000_0010 ||branch on value
+alias bnv &1000_0011 ||branch on not value
+
+alias gto_ab &1000_0100 ||absolute
+alias gto_ch &1000_0101 ||constant H
+alias gto_sh &1000_0110 ||S H
+
+alias wfns &1000_0111 ||wait for next scanline
 
 ||special
 alias debg &1111_1111
