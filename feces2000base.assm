@@ -1,104 +1,137 @@
-||instruction definitions (opcodes (and better names) later):
+||instruction definitions
+macro addopcode mnem opcode [
+macro mnem [ basesection + opcode ]
+protect mnem
+]
 ||base alu instructions
 ||00XX_XXXX
-alias add_s &0000_0000 ||reset carry, then do add with carry
-alias add_c &0000_0001
-alias adc_s &0000_0010
-alias adc_c &0000_0011
-alias sub_s &0000_0100 ||set carry, then do subtract with carry
-alias sub_c &0000_0101
-alias sbc_s &0000_0110
-alias sbc_c &0000_0111
-alias and_s &0000_1000
-alias and_c &0000_1001
-alias or_s  &0000_1010
-alias or_c  &0000_1011
-alias xor_s &0000_1100
-alias xor_c &0000_1101
+alias basesection &00_000000
 
-alias not_a &0000_1110
-alias not_s &0000_1111
-alias not_h &0001_0000
+addopcode add_s #0 ||reset carry, then do add with carry
+addopcode add_c #1
+addopcode adc_s #2
+addopcode adc_c #3
+addopcode sub_s #4 ||set carry, then do subtract with carry
+addopcode sub_c #5
+addopcode sbc_s #6
+addopcode sbc_c #7
+addopcode and_s #8
+addopcode and_c #9
+addopcode or_s  #10
+addopcode or_c  #11
+addopcode xor_s #12
+addopcode xor_c #13
 
-alias inc_a  &0001_0001
-alias inc_s  &0001_0010
-alias inc_h  &0001_0011
-alias inc_sp &0001_0100
-alias dec_a  &0001_0101
-alias dec_s  &0001_0110
-alias dec_h  &0001_0111
-alias dec_sp &0001_1000
+addopcode not_a #14
+addopcode not_s #15
+addopcode not_h #16
 
-alias shfl &0001_1001 ||works on register A
-alias rotl &0001_1010
-alias shfr &0001_1011
-alias rotr &0001_1100
+addopcode inc_a  #17
+addopcode inc_s  #18
+addopcode inc_h  #19
+addopcode inc_sp #20 ||stored page
+||addopcode inc_st #21 stack (pointer)
+addopcode dec_a  #22
+addopcode dec_s  #23
+addopcode dec_h  #24
+addopcode dec_sp #25
+||addopcode dec_st #26
 
-||test instructions; affects only flags
-alias tsub_s &0001_1101 ||useful for less-than,greater-than,equals
-alias tsub_c &0001_1110
-alias tand_s &0001_1111
-alias tand_c &0010_0000
-alias tor_s  &0010_0001
-alias tor_c  &0010_0010
-alias test_a &0010_0011 ||just sends the value through the or operation with the second value being all 0
-alias test_s &0010_0100
-alias test_h &0010_0101
+addopcode shfl #27 ||works on register A
+addopcode rotl #28
+addopcode shfr #29
+addopcode rotr #30
 
-alias bcd_a &0010_0110
-alias bcd_s &0010_0111
-alias bcd_h &0010_1000
+||test instructions; only affects flags
+addopcode subt_s #31 ||useful for less-than,greater-than,equals
+addopcode subt_c #32
+addopcode andt_s #33
+addopcode andt_c #34
+addopcode ort_s  #35
+addopcode ort_c  #36
+addopcode test_a #37 ||just sends the value through the or operation with the second value being all 0
+addopcode test_s #38
+addopcode test_h #39
+
+addopcode bcd_a #40
+addopcode bcd_s #41
+addopcode bcd_h #42
 
 ||data transfar instructions
 || 01XX_XXXX
-alias a>s  &0100_0000
-alias a>h  &0100_0001
-alias a>sp &0100_0010
-alias s>a  &0100_0011
-alias s>h  &0100_0100
-alias s>sp &0100_0101
-alias h>a  &0100_0110
-alias h>h  &0100_0111
-alias h>sp &0100_1000
+alias basesection &01_000000
 
-alias sta_ab &0100_1001 ||absolute
-alias sta_pl &0100_1010 ||page location
-alias sta_ph &0100_1011 ||page H
-alias sts_ab &0100_1100
-alias sts_pl &0100_1101
-alias sts_ph &0100_1110
-alias sth_ab &0100_1111
-alias sth_pl &0101_0000
-alias sth_ph &0101_0001
+addopcode tas  #0
+addopcode tah  #1
+addopcode tasp #2
+addopcode tsa  #3
+addopcode tsh  #4
+addopcode tssp #5
+addopcode tha  #6
+addopcode ths  #7
+addopcode thsp #8
+addopcode tsph #9 ||stored page to reg H
 
-alias lda_c  &0101_0010 ||constant
-alias lda_ab &0101_0011
-alias lda_pl &0101_0100
-alias lda_ph &0101_0101
-alias lds_c  &0101_0110
-alias lds_ab &0101_0111
-alias lds_pl &0101_1000
-alias lds_ph &0101_1001
-alias ldh_c  &0101_1010
-alias ldh_ab &0101_1011
-alias ldh_pl &0101_1100
-alias ldh_ph &0101_1101
+addopcode sta_ab #10 ||absolute
+addopcode sta_pl #11 ||page location
+addopcode sta_ph #12 ||page H
+addopcode sts_ab #13
+addopcode sts_pl #14
+addopcode sts_ph #15
+addopcode sth_ab #16
+addopcode sth_pl #17
+addopcode sth_ph #18
+
+addopcode lda_c   #19 ||constant
+addopcode lda_ab  #20
+addopcode lda_pl  #21
+addopcode lda_ph  #22
+addopcode lds_c   #23
+addopcode lds_ab  #24
+addopcode lds_pl  #25
+addopcode lds_ph  #26
+addopcode ldh_c   #27
+addopcode ldh_ab  #28
+addopcode ldh_pl  #29
+addopcode ldh_ph  #30
+addopcode ldsp_c  #31
+addopcode ldsp_ab #32
+addopcode ldsp_pl #33
+addopcode ldsp_ph #34
+||addopcode rst #35 reset stack pointer
+
+||addopcode psa  #32 push
+||addopcode pss  #33
+||addopcode psh  #34
+||addopcode pssp #35 special (flags + stored page: FFSS_SSSS)
+||addopcode poa  #36 pop
+||addopcode pos  #37
+||addopcode poh  #38
+||addopcode posp #39
 
 ||program control
 ||10XX_XXXX
-alias brc &1000_0000 ||branch on carry
-alias bnc &1000_0001 ||branch on not carry
-alias brv &1000_0010 ||branch on value
-alias bnv &1000_0011 ||branch on not value
+alias basesection &10_000000
 
-alias gto_ab &1000_0100 ||absolute
-alias gto_ch &1000_0101 ||constant H
-alias gto_sh &1000_0110 ||S H
+addopcode brc #0 ||branch on carry
+addopcode bnc #1 ||branch on not carry
+addopcode brv #2 ||branch on value
+addopcode bnv #3 ||branch on not value
 
-alias wfns &1000_0111 ||wait for next scanline
+addopcode gto_ab #4 ||absolute
+addopcode gto_ch #5 ||constant H
+addopcode gto_sh #6 ||S H
+
+||addopcode jsr #7
+||addopcode ret #8
+
+addopcode wfns #9 ||wait for next scanline
 
 ||special
-alias debg &1111_1111
+alias basesection &11_000000
+addopcode debg &0011_1111
+
+
 
 ||memory locations
 alias ram #0
@@ -111,9 +144,9 @@ alias boarddata #0
 alias boardcol #1
 
 alias boardcol00 boardcol
-macro boardcol01 [ @+1 boardcol ]
-macro boardcol10 [ @+2 boardcol ]
-macro boardcol11 [ @+3 boardcol ]
+macro boardcol01 [ boardcol + #1 ]
+macro boardcol10 [ boardcol + #2 ]
+macro boardcol11 [ boardcol + #3 ]
 
 alias spr #4
 alias spr1x spr
@@ -139,6 +172,8 @@ macro blck2width [ @+1 blck ]
 macro blck3x [ @+1 blck ]
 macro blck3col [ @+1 blck ]
 macro blck3width [ @+1 blck ]
+
+alias random #0
 
 alias controllers #372876
 alias controller1 controllers
