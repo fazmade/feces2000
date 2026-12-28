@@ -1,0 +1,27 @@
+&11_000000 { basesection { lda_c { line 4 in pp02test.assm } : addopcode { line 85 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { lda_c { line 4 in pp02test.assm } : addopcode { line 85 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#19 { lda_c { line 4 in pp02test.assm } : addopcode { line 85 in feces2000base.assm : line 1 in pp02test.assm } : line 85 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#0 { line 4 in pp02test.assm }
+loopstart: { line 5 in pp02test.assm }
+&11_000000 { basesection { inc_a { line 6 in pp02test.assm } : addopcode { line 29 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { inc_a { line 6 in pp02test.assm } : addopcode { line 29 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#17 { inc_a { line 6 in pp02test.assm } : addopcode { line 29 in feces2000base.assm : line 1 in pp02test.assm } : line 29 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+&11_000000 { basesection { debg { line 7 in pp02test.assm } : addopcode { line 132 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { debg { line 7 in pp02test.assm } : addopcode { line 132 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+&0011_1111 { debg { line 7 in pp02test.assm } : addopcode { line 132 in feces2000base.assm : line 1 in pp02test.assm } : line 132 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+&11_000000 { basesection { subt_c { line 8 in pp02test.assm } : addopcode { line 47 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { subt_c { line 8 in pp02test.assm } : addopcode { line 47 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#32 { subt_c { line 8 in pp02test.assm } : addopcode { line 47 in feces2000base.assm : line 1 in pp02test.assm } : line 47 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#10 { line 8 in pp02test.assm }
+&11_000000 { basesection { bnv { line 9 in pp02test.assm } : addopcode { line 119 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { bnv { line 9 in pp02test.assm } : addopcode { line 119 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#3 { bnv { line 9 in pp02test.assm } : addopcode { line 119 in feces2000base.assm : line 1 in pp02test.assm } : line 119 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#3 { line 9 in pp02test.assm }
+&11_000000 { basesection { gto_ab { line 10 in pp02test.assm } : addopcode { line 121 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { gto_ab { line 10 in pp02test.assm } : addopcode { line 121 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#4 { gto_ab { line 10 in pp02test.assm } : addopcode { line 121 in feces2000base.assm : line 1 in pp02test.assm } : line 121 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+<loopstart { line 10 in pp02test.assm }
+>loopstart { line 10 in pp02test.assm }
+&11_000000 { basesection { wfns { line 11 in pp02test.assm } : addopcode { line 128 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm } : line 131 in feces2000base.assm : line 1 in pp02test.assm }
++ { wfns { line 11 in pp02test.assm } : addopcode { line 128 in feces2000base.assm : line 1 in pp02test.assm } : line 3 in feces2000base.assm : line 1 in pp02test.assm }
+#9 { wfns { line 11 in pp02test.assm } : addopcode { line 128 in feces2000base.assm : line 1 in pp02test.assm } : line 128 in feces2000base.assm : line 1 in pp02test.assm : line 3 in feces2000base.assm : line 1 in pp02test.assm }

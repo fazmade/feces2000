@@ -1,17 +1,25 @@
-||instruction definitions
-macro addopcode mnem opcode [
+~~instruction definitions
+
+setdynamic basesection
+macro updateopcodesection section [
+alias basesection section
+
+[
 macro mnem [ basesection + opcode ]
 protect mnem
-]
-||base alu instructions
-||00XX_XXXX
-alias basesection &00_000000
+] macro addopcode mnem opcode |
 
-addopcode add_s #0 ||reset carry, then do add with carry
+]
+
+~~base alu instructions
+~~00XX_XXXX
+updateopcodesection &00_000000
+
+addopcode add_s #0 ~~reset carry, then do add with carry
 addopcode add_c #1
 addopcode adc_s #2
 addopcode adc_c #3
-addopcode sub_s #4 ||set carry, then do subtract with carry
+addopcode sub_s #4 ~~set carry, then do subtract with carry
 addopcode sub_c #5
 addopcode sbc_s #6
 addopcode sbc_c #7
@@ -29,27 +37,27 @@ addopcode not_h #16
 addopcode inc_a  #17
 addopcode inc_s  #18
 addopcode inc_h  #19
-addopcode inc_sp #20 ||stored page
-||addopcode inc_st #21 stack (pointer)
+addopcode inc_sp #20 ~~stored page
+~~addopcode inc_st #21 stack (pointer)
 addopcode dec_a  #22
 addopcode dec_s  #23
 addopcode dec_h  #24
 addopcode dec_sp #25
-||addopcode dec_st #26
+~~addopcode dec_st #26
 
-addopcode shfl #27 ||works on register A
+addopcode shfl #27 ~~works on register A
 addopcode rotl #28
 addopcode shfr #29
 addopcode rotr #30
 
-||test instructions; only affects flags
-addopcode subt_s #31 ||useful for less-than,greater-than,equals
+~~test instructions; only affects flags
+addopcode subt_s #31 ~~useful for less-than,greater-than,equals
 addopcode subt_c #32
 addopcode andt_s #33
 addopcode andt_c #34
 addopcode ort_s  #35
 addopcode ort_c  #36
-addopcode test_a #37 ||just sends the value through the or operation with the second value being all 0
+addopcode test_a #37 ~~just sends the value through the or operation with the second value being all 0
 addopcode test_s #38
 addopcode test_h #39
 
@@ -57,9 +65,9 @@ addopcode bcd_a #40
 addopcode bcd_s #41
 addopcode bcd_h #42
 
-||data transfar instructions
-|| 01XX_XXXX
-alias basesection &01_000000
+~~data transfar instructions
+~~ 01XX_XXXX
+updateopcodesection &01_000000
 
 addopcode tas  #0
 addopcode tah  #1
@@ -70,11 +78,11 @@ addopcode tssp #5
 addopcode tha  #6
 addopcode ths  #7
 addopcode thsp #8
-addopcode tsph #9 ||stored page to reg H
+addopcode tsph #9 ~~stored page to reg H
 
-addopcode sta_ab #10 ||absolute
-addopcode sta_pl #11 ||page location
-addopcode sta_ph #12 ||page H
+addopcode sta_ab #10 ~~absolute
+addopcode sta_pl #11 ~~page location
+addopcode sta_ph #12 ~~page H
 addopcode sts_ab #13
 addopcode sts_pl #14
 addopcode sts_ph #15
@@ -82,7 +90,7 @@ addopcode sth_ab #16
 addopcode sth_pl #17
 addopcode sth_ph #18
 
-addopcode lda_c   #19 ||constant
+addopcode lda_c   #19 ~~constant
 addopcode lda_ab  #20
 addopcode lda_pl  #21
 addopcode lda_ph  #22
@@ -98,47 +106,47 @@ addopcode ldsp_c  #31
 addopcode ldsp_ab #32
 addopcode ldsp_pl #33
 addopcode ldsp_ph #34
-||addopcode rst #35 reset stack pointer
+~~addopcode rst #35 reset stack pointer
 
-||addopcode psa  #32 push
-||addopcode pss  #33
-||addopcode psh  #34
-||addopcode pssp #35 special (flags + stored page: FFSS_SSSS)
-||addopcode poa  #36 pop
-||addopcode pos  #37
-||addopcode poh  #38
-||addopcode posp #39
+~~addopcode psa  #32 push
+~~addopcode pss  #33
+~~addopcode psh  #34
+~~addopcode pssp #35 special (flags + stored page: FFSS_SSSS)
+~~addopcode poa  #36 pop
+~~addopcode pos  #37
+~~addopcode poh  #38
+~~addopcode posp #39
 
-||program control
-||10XX_XXXX
-alias basesection &10_000000
+~~program control
+~~10XX_XXXX
+updateopcodesection &10_000000
 
-addopcode brc #0 ||branch on carry
-addopcode bnc #1 ||branch on not carry
-addopcode brv #2 ||branch on value
-addopcode bnv #3 ||branch on not value
+addopcode brc #0 ~~branch on carry
+addopcode bnc #1 ~~branch on not carry
+addopcode brv #2 ~~branch on value
+addopcode bnv #3 ~~branch on not value
 
-addopcode gto_ab #4 ||absolute
-addopcode gto_ch #5 ||constant H
-addopcode gto_sh #6 ||S H
+addopcode jmp_ab #4 ~~absolute
+addopcode jmp_ch #5 ~~constant H
+addopcode jmp_sh #6 ~~S H
 
-||addopcode jsr #7
-||addopcode ret #8
+~~addopcode jsr #7
+~~addopcode ret #8
 
-addopcode wfns #9 ||wait for next scanline
+addopcode wfns #9 ~~wait for next scanline
 
-||special
-alias basesection &11_000000
-addopcode debg &0011_1111
+~~special
+alias debg &1111_1111
+protect debg
 
 
-
-||memory locations
+~~memory locations
 alias ram #0
+alias ram_stack #0
 alias sys #1
 alias rom #2
 
-||locations on system page (for some of these you need offsets)
+~~locations on system page (for some of these you need offsets)
 alias renderflags #0
 alias boarddata #0
 alias boardcol #1

@@ -1,0 +1,10 @@
+insertfile feces2000base.assm
+
+~~this program should count from 1 to 10
+lda_c #0
+loopstart:
+inc_a
+debg ~~output value in register A
+subt_c #10 ~~check if equal to 0
+brv *loopstart ~~if equal, skip
+wfns ~~end
